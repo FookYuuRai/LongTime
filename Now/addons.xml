@@ -14,7 +14,7 @@
         <news>1.0.0: Initial in-Kodi browser for archived LongTime releases.</news>
     </extension>
 </addon>
-<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.327">
+<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.413">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -40,10 +40,10 @@
             <icon>resources/media/addon_icons/icon.png</icon>
             <fanart>resources/media/fanart.jpg</fanart>
         </assets>
-        <news>2.4.3.327
-- Tsukihime: legacy AnimeTosho imports are kept again.
-- Tsukihime: the title's MyAnimeList id, then its AniList id, is looked up on Tsukihime. When the show is there, all of its releases are read, page by page until an empty page, before the name searches run. The results are merged with one row per release.
-- Tsukihime: a show's Tsukihime id is cached for 24 hours. A show Tsukihime does not have is remembered as not found, so it is not asked for again.</news>
+        <news>2.4.3.413
+- TorBox cloud: a folder that matched only on a bare number or on the season and episode keeps its files under the title check, so other shows' files are not accepted.
+- Next episode card: the order entry's title and thumbnail name the card, not TMDb's entry at the same numbers.
+</news>
 
 
 
@@ -152,7 +152,7 @@
         <description lang="zh_TW">插件为皮肤提供了简单的管理和用户连接方式列表 (需要皮肤支持)</description>
     </extension>
 </addon>
-<addon id="service.languagepreferencemanagernext" name="Language Preference Manager NeXt" version="2.0.13" provider-name="ace20022/scott967/rockrider69/FookYuuRai">
+<addon id="service.languagepreferencemanagernext" name="Language Preference Manager NeXt" version="2.0.18" provider-name="ace20022/scott967/rockrider69/FookYuuRai">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 	</requires>
@@ -183,34 +183,8 @@
 		<disclaimer lang="de_DE">Bei Fehlern, Anfragen oder allgemeinen Fragen besuchen Sie den Thread „Language Preference Manager“ im Kodi-Forum.</disclaimer>
 		<disclaimer lang="fr_FR">Pour signaler des bugs, faire des demandes ou poser des questions générales, consultez le fil « Language Preference Manager » sur le forum Kodi.</disclaimer>
 		<platform>all</platform>
-		<news>2.0 : - Builds on 1.1.1Beta1.
-- Renamed: installs as "Language Preference Manager NeXt" (id service.languagepreferencemanagernext), next to the original. The settings changed in the original and its stored preferences are taken over once; when the original is installed and enabled as well, the add-on asks once whether to turn it off.
-- New: two regex subtitle filter profiles - "Anime &amp; forced foreign subtitles" (as before) and "Anime &amp; foreign subtitles, not forced" (no "forced" in the pattern); each has its own list of additional words (comma separated, whole words only or anywhere in the name) that is used in addition to the built-in pattern, which is not changed.
-- Fix: the settings dump shows what a spinner stands for and the order of the subtitle formats; all settings are written once per playback, a changed setting is written on its own.
-- Removed: the Audio Preferences and Subtitle Preferences tabs; General, Conditional Subtitle Preferences (the rules, which can also choose the audio) and Overrides remain.
-- Regional/script language variants (English UK/US/Australia/India/Canada, Spanish Spain/Latin America,
-  French France/Canada/Belgium/Switzerland, Portuguese Portugal/Brazil, Chinese Simplified/Traditional,
-  German Switzerland/Austria, Dutch Belgium) share one engine; the region is read from the track tag, title or
-  external subtitle file name.
-- New "Sub converter": ASS/SSA and other text subtitles keep their styles, only bottom lines move to the top.
-- New: subtitle format preference (issue #30): rank SRT, ASS/SSA, WebVTT, PGS and VobSub in General settings; among
-  subtitles that fit your language preference equally well, the first format of your list that is present is used.
-- Reworked seekback / "Fast Subtitles Display" ("Start &amp; Resume" by default).
-- Regex subtitle filter fixes; external subtitle languages read from file names; safer stored preferences.
-- The settings values of the 1.1.1Beta1 language variants were renumbered: re-select regional languages in settings.
-- New: each conditional subtitle rule can use its own preferred subtitle format (general order, or the 1st / 2nd / 3rd format of the General settings); custom rules: -f1 / -f2 / -f3.
-- Fix: the sub converter also runs when subtitles are switched by hand during the playback, and converts embedded SRT as well.
-- Fix: subtitle format preference with external subtitle files of the same language (Movie.en.ass + Movie.en.srt): a preferred ASS is no longer passed over for an embedded PGS (.sup).
-- New: protection against a stale copy: no compiled Python files are used, the log shows the running version and code, and a warning is shown when another copy of the add-on is installed. Settings, General, Installation: "Check installation" says whether the installation is clean.
-- Fixed: with a subtitle format preference set, a text track (ASS/SRT/WebVTT) that only has the forced/default flag (no "forced" in its name) is no longer excluded from non-forced rules, so the format preference can choose it (e.g. English ASS flagged forced+default with Japanese audio). Flagged image tracks (PGS/VobSub) and tracks named "forced" stay excluded; the unflagged track wins a tie within the same format; without a format preference nothing changes.
-- Changed: the regex subtitle filter now respects the preferred subtitle language and format. Among the tracks the regex matches, it takes the language of the conditional rule for the playing audio, then the best format (the rule's 1st/2nd/3rd choice or the general order); the forced/default/original flags and "forced" names do not count there. If no matching track is in a preferred language, the filter works as before (ASS first, forced tracks deferred).
-  1.1.1Beta1 : - Add regional/script language preferences for English, French, Spanish,
-  Portuguese and Chinese, grouped with their base language in settings (Thanks to Hugs11).
-- Prefer exact BCP-47 tags or recognized track-title variants, then unlabelled
-  tracks of the same language; preserve generic language preferences (Thanks to Hugs11).
-- Add Chinese translation (Thanks to wabisabi926).
-- Avoid some wrong seekback decisions in subtitles delayed workaround.
-		</news>
+		<news>2.0.18 :
+- Reads the subtitle files of a stream with no folder of its own (Re:ANIME, Gotaku) from the nightshift.subs_sidecar mapping Nightshift publishes, and matches them to the streams like the files of a local video.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
@@ -248,7 +222,7 @@
     <platform>all</platform>
   </extension>
 </addon>
-<addon id="service.nntp.stream" version="0.2.4" name="NNTP Stream" provider-name="nntp-project">
+<addon id="service.nntp.stream" version="0.8.0" name="NNTP Stream" provider-name="nntp-project">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -261,10 +235,13 @@
     <summary lang="en_GB">Play Usenet NZBs: availability check, native reader, local HTTPS fallback</summary>
     <description lang="en_GB">Shared Usenet streaming for Kodi add-ons. Other add-ons call nntpstream.check(nzb, servers) to find out whether a release is complete (STAT, no download) and nntpstream.play_url(nzb, servers) to get a playable URL. With vfs.nntp installed the film is read natively on all cores (nntpstream://); without it a plain-HTTP server on 127.0.0.1 is used (no certificate or key is shipped). Your own certificates: put .pem files in userdata/addon_data/service.nntp.stream/certs.</description>
     <license>GPL-3.0-or-later</license>
-    <news>0.2.3 - the unpacked file name no longer keeps commas and similar characters (a comma split the PlayMedia arguments, so the file was not opened). 0.2.2 - releases with obfuscated or unquoted file names are now recognised (the real names are read from the first article of each big file); ZIP releases are recognised as packed; the "no video file" message lists the biggest files. 0.2.1 - unpacking now reads the whole release as ONE long file through vfs.nntp (rapidyenc decoder, connections shared by speed) when it is installed; the Python downloader is the fallback. 0.2.0 - new: unpack_to() downloads a packed release (stored RAR 2-5 / ZIP, multi-volume) and unpacks its video into a folder, so it plays from disk with no debrid service. 0.1.1 - fixes: the service no longer hangs when Kodi stops or updates it (it polled the GUI, which deadlocked), the empty servers setting no longer errors, the add-on shows under Program add-ons (opens its settings) as well as Services, and the fallback uses the running service for its local server. 0.1.0 - first version: STAT availability check, plan writer, Python fallback (HTTPS on 127.0.0.1), native vfs.nntp support.</news>
+    <news>0.8.0 :
+- Blu-ray: the program table of the first clip is read across its packets, so a disc with many streams gets its languages.
+- Blu-ray: a program table that grows takes extra packets, and the counters that follow are moved on to match.
+- Blu-ray: each stream response is logged with its offset, size and duration; a cut-short response is marked.</news>
   </extension>
 </addon>
-<addon id="skin.nightshift" version="1.3.91" name="Nightshift" provider-name="Custom skin; based on Kodi Estuary">
+<addon id="skin.nightshift" version="1.3.117" name="Nightshift" provider-name="Custom skin; based on Kodi Estuary">
   <requires>
     <import addon="xbmc.gui" version="5.18.0" />
   <import addon="script.skinshortcuts" version="3.0.4" />
@@ -286,7 +263,9 @@
     <license>CC BY-SA 4.0; GPL-2.0-only</license>
     <source>https://github.com/xbmc/skin.estuary/</source>
     <assets><icon>resources/icon.png</icon><fanart>resources/fanart.jpg</fanart></assets>
-      <news>1.3.91: Indexers: Tsukihime (Anime) has its own rows: the provider switch, Include adult releases (off by default), and the two name filter switches. The rows appear while Tsukihime is on.</news>
+      <news>1.3.117
+- Results Color Highlights: Re:ANIME and Gotaku colour rows added.
+</news>
   </extension>
 </addon>
 <addon id="vfs.nntp" version="0.1.11" name="NNTP Usenet VFS" provider-name="nntp-project">
