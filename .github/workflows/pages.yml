@@ -186,6 +186,105 @@ jobs:
           test -s _site/assets/nightshift/fontpack_combined.zip
           echo 'Verified private Release font asset staged for public GitHub Pages delivery.'
 
+      - name: Download latest MAL companies media release for public installer access
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          REPO="FookYuuRai/LongTime"
+          RELEASE_TAG="resource.images.mal.companies-media-v1"
+          API_HEADERS=(
+            --header "Accept: application/vnd.github+json"
+            --header "Authorization: Bearer ${GH_TOKEN}"
+            --header "X-GitHub-Api-Version: 2022-11-28"
+          )
+
+          RELEASE_JSON="$(mktemp)"
+          ASSET_JSON="$(mktemp)"
+          trap 'rm -f "$RELEASE_JSON" "$ASSET_JSON"' EXIT
+
+          RELEASE_URL="https://api.github.com/repos/${REPO}/releases/tags/${RELEASE_TAG}"
+          curl --fail --silent --show-error --location --max-time 45 \
+            "${API_HEADERS[@]}" "$RELEASE_URL" --output "$RELEASE_JSON"
+
+          # Require exactly one matching ZIP in the designated Release.
+          MATCH_COUNT="$(jq '[.assets[] | select(.name | test("^resource\\.images\\.mal\\.companies-media-.+\\.zip$"))] | length' "$RELEASE_JSON")"
+          if [[ "$MATCH_COUNT" != "1" ]]; then
+            echo "::error::Expected exactly one resource.images.mal.companies-media-*.zip asset in Release ${RELEASE_TAG}; found ${MATCH_COUNT}."
+            exit 1
+          fi
+
+          jq -c '[.assets[] | select(.name | test("^resource\\.images\\.mal\\.companies-media-.+\\.zip$"))][0]' \
+            "$RELEASE_JSON" > "$ASSET_JSON"
+
+          ASSET_ID="$(jq -r '.id // empty' "$ASSET_JSON")"
+          ASSET_NAME="$(jq -r '.name // empty' "$ASSET_JSON")"
+          ASSET_SIZE="$(jq -r '.size // empty' "$ASSET_JSON")"
+          ASSET_DIGEST="$(jq -r '.digest // empty' "$ASSET_JSON")"
+
+          if [[ ! "$ASSET_ID" =~ ^[0-9]+$ || -z "$ASSET_NAME" || ! "$ASSET_SIZE" =~ ^[0-9]+$ ]]; then
+            echo "::error::The MAL media Release asset metadata is incomplete."
+            exit 1
+          fi
+
+          if [[ ! "$ASSET_DIGEST" =~ ^sha256:[0-9a-fA-F]{64}$ ]]; then
+            echo "::error::GitHub did not provide a valid SHA-256 digest for ${ASSET_NAME}. Refusing to publish an unverified media ZIP."
+            exit 1
+          fi
+
+          MEDIA_VERSION="${ASSET_NAME#resource.images.mal.companies-media-}"
+          MEDIA_VERSION="${MEDIA_VERSION%.zip}"
+          EXPECTED_SHA256="${ASSET_DIGEST#sha256:}"
+
+          mkdir -p _site/assets/mal-companies
+          MEDIA_PATH="_site/assets/mal-companies/media.zip"
+
+          echo "Release tag: ${RELEASE_TAG}"
+          echo "Media asset: ${ASSET_NAME}"
+          echo "Media version: ${MEDIA_VERSION}"
+          echo "Asset ID: ${ASSET_ID}"
+          echo "Asset size: ${ASSET_SIZE} bytes"
+          echo "Expected SHA-256: ${EXPECTED_SHA256}"
+
+          curl --fail --silent --show-error --location --max-time 300 \
+            "${API_HEADERS[@]}" \
+            --header "Accept: application/octet-stream" \
+            "https://api.github.com/repos/${REPO}/releases/assets/${ASSET_ID}" \
+            --output "$MEDIA_PATH"
+
+          ACTUAL_SIZE="$(stat -c '%s' "$MEDIA_PATH")"
+          if [[ "$ACTUAL_SIZE" != "$ASSET_SIZE" ]]; then
+            echo "::error::MAL media ZIP size mismatch: expected ${ASSET_SIZE}, received ${ACTUAL_SIZE}."
+            exit 1
+          fi
+
+          echo "${EXPECTED_SHA256}  ${MEDIA_PATH}" | sha256sum --check --status
+          test -s "$MEDIA_PATH"
+
+          MEDIA_URL="https://fookyuurai.github.io/LongTime/assets/mal-companies/media.zip"
+          jq -n \
+            --arg addon_id "resource.images.mal.companies" \
+            --arg version "$MEDIA_VERSION" \
+            --arg filename "$ASSET_NAME" \
+            --arg sha256 "$EXPECTED_SHA256" \
+            --arg url "$MEDIA_URL" \
+            --argjson size "$ASSET_SIZE" \
+            '{
+              schema_version: 1,
+              addon_id: $addon_id,
+              version: $version,
+              filename: $filename,
+              sha256: $sha256,
+              size: $size,
+              url: $url
+            }' > _site/assets/mal-companies/manifest.json
+
+          echo "Verified and staged the current MAL companies media Release."
+          echo "Manifest: _site/assets/mal-companies/manifest.json"
+          echo "Stable media URL: ${MEDIA_URL}"
+
       - name: Validate staged Pages payload
         run: python3 tools/validate_repo_files.py --root _site --areas Now Oldies
 
