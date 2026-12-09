@@ -12,6 +12,7 @@ on:
       - 'tools/archive_releases.py'
       - 'tools/package_oldies_browser.py'
       - 'tools/validate_repo_files.py'
+      - 'tools/update_skinshortcuts.py'
       - 'tools/_source/**'
       - '.github/workflows/**'
 
@@ -100,12 +101,23 @@ jobs:
     permissions:
       contents: write
 
+  update-skinshortcuts:
+    name: "1. Update Skin Shortcuts upstream release"
+    needs:
+      - make-repository-public
+      - update-ambience
+    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' }}
+    uses: ./.github/workflows/update-skinshortcuts.yml
+    permissions:
+      contents: write
+
   build-repo:
     name: "2. Build repository"
     needs:
       - make-repository-public
       - update-ambience
-    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' }}
+      - update-skinshortcuts
+    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' && needs.update-skinshortcuts.result == 'success' }}
     uses: ./.github/workflows/build-repo.yml
     permissions:
       contents: write
@@ -115,8 +127,9 @@ jobs:
     needs:
       - make-repository-public
       - update-ambience
+      - update-skinshortcuts
       - build-repo
-    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' && needs.build-repo.result == 'success' }}
+    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' && needs.update-skinshortcuts.result == 'success' && needs.build-repo.result == 'success' }}
     uses: ./.github/workflows/pages.yml
     secrets: inherit
     permissions:
@@ -130,9 +143,10 @@ jobs:
     needs:
       - make-repository-public
       - update-ambience
+      - update-skinshortcuts
       - build-repo
       - publish-pages
-    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' && needs.build-repo.result == 'success' && needs.publish-pages.result == 'success' }}
+    if: ${{ always() && needs.make-repository-public.result == 'success' && needs.update-ambience.result == 'success' && needs.update-skinshortcuts.result == 'success' && needs.build-repo.result == 'success' && needs.publish-pages.result == 'success' }}
     uses: ./.github/workflows/prune-old-runs.yml
     with:
       pipeline_run: true
@@ -147,6 +161,7 @@ jobs:
     needs:
       - make-repository-public
       - update-ambience
+      - update-skinshortcuts
       - build-repo
       - publish-pages
       - prune-history
