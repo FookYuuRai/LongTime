@@ -14,7 +14,7 @@
         <news>1.0.0: Initial in-Kodi browser for archived LongTime releases.</news>
     </extension>
 </addon>
-<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.413">
+<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.479">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -40,9 +40,9 @@
             <icon>resources/media/addon_icons/icon.png</icon>
             <fanart>resources/media/fanart.jpg</fanart>
         </assets>
-        <news>2.4.3.413
-- TorBox cloud: a folder that matched only on a bare number or on the season and episode keeps its files under the title check, so other shows' files are not accepted.
-- Next episode card: the order entry's title and thumbnail name the card, not TMDb's entry at the same numbers.
+        <news>2.4.3.479
+- Next episode: Easynews and a saved non-cloud pack check My Services and the cloud before showing results.
+- Easynews: file names are matched the same way as NZB (extras, episode and title match, pack and season fallbacks).
 </news>
 
 
@@ -240,7 +240,7 @@
     <platform>all</platform>
   </extension>
 </addon>
-<addon id="service.nntp.stream" version="0.8.0" name="NNTP Stream" provider-name="nntp-project">
+<addon id="service.nntp.stream" version="0.13.2" name="NNTP Stream" provider-name="nntp-project">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -253,13 +253,11 @@
     <summary lang="en_GB">Play Usenet NZBs: availability check, native reader, local HTTPS fallback</summary>
     <description lang="en_GB">Shared Usenet streaming for Kodi add-ons. Other add-ons call nntpstream.check(nzb, servers) to find out whether a release is complete (STAT, no download) and nntpstream.play_url(nzb, servers) to get a playable URL. With vfs.nntp installed the film is read natively on all cores (nntpstream://); without it a plain-HTTP server on 127.0.0.1 is used (no certificate or key is shipped). Your own certificates: put .pem files in userdata/addon_data/service.nntp.stream/certs.</description>
     <license>GPL-3.0-or-later</license>
-    <news>0.8.0 :
-- Blu-ray: the program table of the first clip is read across its packets, so a disc with many streams gets its languages.
-- Blu-ray: a program table that grows takes extra packets, and the counters that follow are moved on to match.
-- Blu-ray: each stream response is logged with its offset, size and duration; a cut-short response is marked.</news>
+    <news>0.13.2 :
+- After an update of the native add-on, the older library files are removed at startup: the native add-on's library is named for its version, so an update writes beside the library Kodi has loaded instead of over it.</news>
   </extension>
 </addon>
-<addon id="skin.nightshift" version="1.3.117" name="Nightshift" provider-name="Custom skin; based on Kodi Estuary">
+<addon id="skin.nightshift" version="1.3.141" name="Nightshift" provider-name="Custom skin; based on Kodi Estuary">
   <requires>
     <import addon="xbmc.gui" version="5.18.0" />
   <import addon="script.skinshortcuts" version="3.0.4" />
@@ -281,8 +279,8 @@
     <license>CC BY-SA 4.0; GPL-2.0-only</license>
     <source>https://github.com/xbmc/skin.estuary/</source>
     <assets><icon>resources/icon.png</icon><fanart>resources/fanart.jpg</fanart></assets>
-      <news>1.3.117
-- Results Color Highlights: Re:ANIME and Gotaku colour rows added.
+      <news>1.3.141
+- Scrape window: while resolving, one large live trace replaces the three columns.
 </news>
   </extension>
 </addon>

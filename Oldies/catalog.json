@@ -5,6 +5,14 @@
       "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
       "releases": [
         {
+          "archived_at": "2026-12-09T06:04:14Z",
+          "bytes": 23208867,
+          "filename": "20261209T060414Z_48240671845_plugin.video.nightshift-2.4.3.413.zip",
+          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
+          "sha256": "64f19fdc5d87df6850144e7f845063a732b9ce07b93a49a57b56f3f651aa92a1",
+          "version": "2.4.3.413"
+        },
+        {
           "archived_at": "2026-12-01T04:57:50Z",
           "bytes": 23180679,
           "filename": "20261201T045750Z_46579352492_plugin.video.nightshift-2.4.3.327.zip",
@@ -35,14 +43,6 @@
           "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
           "sha256": "cb19da0d39f09278db33f8059a141ac95e103b77435702970f049fb6b9b1297b",
           "version": "2.4.3.318"
-        },
-        {
-          "archived_at": "2026-11-23T20:30:56Z",
-          "bytes": 23175559,
-          "filename": "20261123T203056Z_45259892326_plugin.video.nightshift-2.4.3.317.zip",
-          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
-          "sha256": "6b37a2741782b2f2d680684655a2f4eb5ab913616bd32c1c8b22eef6d18072c3",
-          "version": "2.4.3.317"
         }
       ]
     },
@@ -125,6 +125,14 @@
       "name": "NNTP Stream",
       "releases": [
         {
+          "archived_at": "2026-12-09T06:04:14Z",
+          "bytes": 67245,
+          "filename": "20261209T060414Z_48240671845_service.nntp.stream-0.8.0.zip",
+          "name": "NNTP Stream",
+          "sha256": "311352259dd5700030573f9d073a085ca98197b71b2a35afc817ec49f1f89574",
+          "version": "0.8.0"
+        },
+        {
           "archived_at": "2026-12-01T04:57:50Z",
           "bytes": 37832,
           "filename": "20261201T045750Z_46579352492_service.nntp.stream-0.2.4.zip",
@@ -146,6 +154,14 @@
       "id": "skin.nightshift",
       "name": "Nightshift",
       "releases": [
+        {
+          "archived_at": "2026-12-09T06:04:14Z",
+          "bytes": 14481703,
+          "filename": "20261209T060414Z_48240671845_skin.nightshift-1.3.117.zip",
+          "name": "Nightshift",
+          "sha256": "1b14b44af5a93e55d6ddb3853fd4a2ca9c2f6a29b2b1f7c2278b60bc6ec909ce",
+          "version": "1.3.117"
+        },
         {
           "archived_at": "2026-12-01T04:57:50Z",
           "bytes": 12833605,
@@ -177,14 +193,6 @@
           "name": "Nightshift",
           "sha256": "526b17df3b42fe34c70b655802e045a960b005c94fd0919bf50caf190be6bf3a",
           "version": "1.3.86"
-        },
-        {
-          "archived_at": "2026-11-19T06:37:31Z",
-          "bytes": 12874300,
-          "filename": "20261119T063731Z_44473331164_skin.nightshift-1.3.85.zip",
-          "name": "Nightshift",
-          "sha256": "9369ae3a36adef3c6e7c8460723c420b9b3d464c848127c8181e4ea36f16ab8d",
-          "version": "1.3.85"
         }
       ]
     }
