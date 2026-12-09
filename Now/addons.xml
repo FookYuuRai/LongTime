@@ -73,6 +73,24 @@
 - A failed unified-store mirror is written to the Kodi log instead of being ignored.</news>
   </extension>
 </addon>
+<addon id="resource.images.mal.companies" name="MAL Company Logos (White)" version="1.3.1" provider-name="Nightshift">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="kodi.resource.images" compile="false" type="media"/>
+  <extension point="xbmc.python.module" library="resources/lib"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">MAL/TMDB studio producer licensor logos white transparent</summary>
+    <description lang="en_GB">White transparent logos. Lookup by mal_id, tmdb_id, or name. TMDB preferred, MAL fallback. Logo images are downloaded on demand from the current LongTime GitHub Release media asset and stored in this add-on's profile data.</description>
+    <platform>all</platform>
+    <license>Company logos remain property of their owners</license>
+    <assets><icon>resources/icon.png</icon></assets>
+    <news>1.3.1
+- Moved 2,818 logo images into a separate downloadable media pack.
+- Checks the LongTime GitHub Pages media manifest on first lookup and downloads the current verified media pack when its version or checksum changes.
+- Stores downloaded images in the add-on profile data directory.</news>
+  </extension>
+</addon>
 <addon id="script.service.nightshift.ambience" name="Nightshift Ambience" version="1.4.19" provider-name="Custom">
   <requires><import addon="xbmc.python" version="3.0.1"/></requires>
   <extension point="xbmc.service" library="service.py" start="startup"/>
