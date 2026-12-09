@@ -195,8 +195,15 @@ jobs:
 
           REPO="FookYuuRai/LongTime"
           RELEASE_TAG="resource.images.mal.companies-media-v1"
+
           API_HEADERS=(
             --header "Accept: application/vnd.github+json"
+            --header "Authorization: Bearer ${GH_TOKEN}"
+            --header "X-GitHub-Api-Version: 2022-11-28"
+          )
+
+          DOWNLOAD_HEADERS=(
+            --header "Accept: application/octet-stream"
             --header "Authorization: Bearer ${GH_TOKEN}"
             --header "X-GitHub-Api-Version: 2022-11-28"
           )
@@ -206,11 +213,15 @@ jobs:
           trap 'rm -f "$RELEASE_JSON" "$ASSET_JSON"' EXIT
 
           RELEASE_URL="https://api.github.com/repos/${REPO}/releases/tags/${RELEASE_TAG}"
+
           curl --fail --silent --show-error --location --max-time 45 \
-            "${API_HEADERS[@]}" "$RELEASE_URL" --output "$RELEASE_JSON"
+            "${API_HEADERS[@]}" \
+            "$RELEASE_URL" \
+            --output "$RELEASE_JSON"
 
           # Require exactly one matching ZIP in the designated Release.
           MATCH_COUNT="$(jq '[.assets[] | select(.name | test("^resource\\.images\\.mal\\.companies-media-.+\\.zip$"))] | length' "$RELEASE_JSON")"
+
           if [[ "$MATCH_COUNT" != "1" ]]; then
             echo "::error::Expected exactly one resource.images.mal.companies-media-*.zip asset in Release ${RELEASE_TAG}; found ${MATCH_COUNT}."
             exit 1
@@ -248,13 +259,16 @@ jobs:
           echo "Asset size: ${ASSET_SIZE} bytes"
           echo "Expected SHA-256: ${EXPECTED_SHA256}"
 
+          # Download the binary asset using only the octet-stream Accept header.
+          # Do not reuse API_HEADERS here: its JSON Accept header can cause
+          # GitHub to return asset metadata instead of the ZIP archive.
           curl --fail --silent --show-error --location --max-time 300 \
-            "${API_HEADERS[@]}" \
-            --header "Accept: application/octet-stream" \
+            "${DOWNLOAD_HEADERS[@]}" \
             "https://api.github.com/repos/${REPO}/releases/assets/${ASSET_ID}" \
             --output "$MEDIA_PATH"
 
           ACTUAL_SIZE="$(stat -c '%s' "$MEDIA_PATH")"
+
           if [[ "$ACTUAL_SIZE" != "$ASSET_SIZE" ]]; then
             echo "::error::MAL media ZIP size mismatch: expected ${ASSET_SIZE}, received ${ACTUAL_SIZE}."
             exit 1
@@ -264,6 +278,7 @@ jobs:
           test -s "$MEDIA_PATH"
 
           MEDIA_URL="https://fookyuurai.github.io/LongTime/assets/mal-companies/media.zip"
+
           jq -n \
             --arg addon_id "resource.images.mal.companies" \
             --arg version "$MEDIA_VERSION" \
@@ -310,22 +325,27 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         continue-on-error: true
+
       - name: Wait before retry 1
         if: ${{ steps.deployment.outcome == 'failure' }}
         run: sleep 15
+
       - name: Deploy website (attempt 2)
         id: deployment_retry_1
         if: ${{ steps.deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         continue-on-error: true
+
       - name: Wait before retry 2
         if: ${{ steps.deployment_retry_1.outcome == 'failure' }}
         run: sleep 45
+
       - name: Deploy website (attempt 3)
         id: deployment_retry_2
         if: ${{ steps.deployment_retry_1.outcome == 'failure' }}
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         continue-on-error: true
+
       - name: Fail if all deployment attempts failed
         if: >-
           ${{
