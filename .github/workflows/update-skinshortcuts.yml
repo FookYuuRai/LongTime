@@ -1,0 +1,59 @@
+name: Update Skin Shortcuts from upstream
+
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-skinshortcuts-upstream-release
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Check and stage top upstream release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out OnTheSide
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: OnTheSide
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Check upstream release and stage if newer
+        id: sync
+        run: python3 tools/update_skinshortcuts.py
+
+      - name: Validate staged repository payload
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 tools/validate_repo_files.py --areas Later
+
+      - name: Commit new Skin Shortcuts release
+        if: steps.sync.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "${{ steps.sync.outputs.zip_path }}"
+
+          if git diff --cached --quiet; then
+            echo "No staged package changes."
+            exit 0
+          fi
+
+          git commit -m "Update script.skinshortcuts from upstream release"
+
+          # GITHUB_TOKEN pushes do not trigger a second push workflow.
+          # The current LongTime pipeline continues into Build repository.
+          git push origin HEAD:OnTheSide
