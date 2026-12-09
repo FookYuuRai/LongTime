@@ -93,6 +93,20 @@
       ]
     },
     {
+      "id": "script.skinshortcuts",
+      "name": "Skin Shortcuts",
+      "releases": [
+        {
+          "archived_at": "2026-12-09T18:38:34Z",
+          "bytes": 660219,
+          "filename": "20261209T183834Z_48375728808_script.skinshortcuts-3.0.4.zip",
+          "name": "Skin Shortcuts",
+          "sha256": "abba2ba32baf3483d553849ba8aadcfe041c1613cade979bb09325acdb60f79a",
+          "version": "3.0.4"
+        }
+      ]
+    },
+    {
       "id": "service.languagepreferencemanagernext",
       "name": "Language Preference Manager NeXt",
       "releases": [

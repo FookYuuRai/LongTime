@@ -102,23 +102,26 @@
     <license>Custom personal-use companion to Nightshift</license>
   </extension>
 </addon>
-<addon id="script.skinshortcuts" name="Skin Shortcuts" version="3.0.4" provider-name="MikeSiLVO">
+<addon id="script.skinshortcuts" name="Skin Shortcuts" version="3.0.7~beta2" provider-name="MikeSiLVO">
     <requires>
         <import addon="xbmc.python" version="3.0.2"/>
     </requires>
     <extension point="xbmc.python.script" library="default.py"/>
     <extension point="xbmc.addon.metadata">
         <news>
-3.0.4
-  - Add: property names match regardless of case
-  - Add: limit, sortby and sortorder from a widget definition reach every item the widget is assigned to
-  - Add: EMPTY, IN and bare checks in a suffixed condition follow the suffix
-  - Add: a warning when a menu, item, widget, background or view name is defined more than once
-  - Add: log off, screensaver and library update/clean in the commands source
-  - Add: the commands source only lists what the system can run
-  - Fix: the commands source labels match the command each one runs
-  - Fix: a shortcut picked from the groupings keeps the conditions on its actions
-  - Fix: a variable a template declares stays defined when no menu item matches it
+3.0.7~beta2
+  - BREAKING: icon overrides no longer match by file name; list each icon to replace
+  - Deprecated: {menuitem} in widget paths, use {item} instead; {menuitem} will be removed in a future version
+  - Add: error notifications for markers a template does not build, an unknown insert in a submenu template and a value iterate with no as attribute
+  - Change: submenuVisibility set on an item or its menu defaults is kept in every template
+  - Change: Back in the view dialog returns to the picked row
+  - Misc fixes and improvements
+
+3.0.7~beta1
+  - Add: skinshortcuts-picker covers every screen of the view dialog
+  - Add: name, reset, content and default properties on view dialog rows
+  - Change: content types with fewer than two views are left out of the view dialog
+  - Misc fixes and improvements
 
         </news>
         <platform>all</platform>
@@ -134,8 +137,9 @@
         <summary lang="es_ES">Menús, propiedades y arte personalizado para skins</summary>
         <summary lang="hu_HU">Egyéni menük, tulajdonságok és képek a felszínekhez</summary>
         <summary lang="it_IT">Menu personalizzati, proprietà e grafica per le skin</summary>
-        <summary lang="pl_PL">Niestandardowe menu, właściwości i grafika dla skórek</summary>
+        <summary lang="pl_PL">Niestandardowe menu, właściwości i grafika dla skór</summary>
         <summary lang="ru_RU">Пользовательские меню, свойства и иллюстрации для обложек</summary>
+        <summary lang="sv_SE">Anpassade menyer, egenskaper och bilder för skal</summary>
         <summary lang="zh_CN">皮肤自定义菜单、属性与艺术图</summary>
         <description lang="ar_SA">إضافة مخصصه للمظهر لتوفير إدارة بسيطة للودجيت &quot;الأقسام&quot; و الاختصارات على الشاشة (تتطلب دعم المظهر لها)</description>
         <description lang="bs_BA">Dodatak za skinove koji omogućava jednostavno upravljanje i prikaz korisničkih prečica (potrebna je podrška za skinove)</description>
