@@ -5,6 +5,14 @@
       "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
       "releases": [
         {
+          "archived_at": "2026-12-11T22:38:19Z",
+          "bytes": 23254617,
+          "filename": "20261211T223819Z_48890343775_plugin.video.nightshift-2.4.3.501.zip",
+          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
+          "sha256": "e3f4d5284a86fa8016d95a898524993c22af84268aa08257ad087a3695173857",
+          "version": "2.4.3.501"
+        },
+        {
           "archived_at": "2026-12-11T05:33:47Z",
           "bytes": 23246473,
           "filename": "20261211T053347Z_48721379646_plugin.video.nightshift-2.4.3.483.zip",
@@ -35,14 +43,6 @@
           "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
           "sha256": "64f19fdc5d87df6850144e7f845063a732b9ce07b93a49a57b56f3f651aa92a1",
           "version": "2.4.3.413"
-        },
-        {
-          "archived_at": "2026-12-01T04:57:50Z",
-          "bytes": 23180679,
-          "filename": "20261201T045750Z_46579352492_plugin.video.nightshift-2.4.3.327.zip",
-          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
-          "sha256": "678ac83b0a7fd13c62d4050fdebcc8b48bce68f17b45bd74fb0e149918687058",
-          "version": "2.4.3.327"
         }
       ]
     },
@@ -138,6 +138,14 @@
       "id": "service.nntp.stream",
       "name": "NNTP Stream",
       "releases": [
+        {
+          "archived_at": "2026-12-11T22:38:19Z",
+          "bytes": 96434,
+          "filename": "20261211T223819Z_48890343775_service.nntp.stream-0.13.2.zip",
+          "name": "NNTP Stream",
+          "sha256": "f06eb40c983ca36c358acd62f538ec40e275c658e6b3c691c9bdc495e53e49a8",
+          "version": "0.13.2"
+        },
         {
           "archived_at": "2026-12-09T06:04:14Z",
           "bytes": 67245,

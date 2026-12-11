@@ -14,7 +14,7 @@
         <news>1.0.0: Initial in-Kodi browser for archived LongTime releases.</news>
     </extension>
 </addon>
-<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.501">
+<addon id="plugin.video.nightshift" name="[COLOR FF4696FF]NIGHTSHIFT[/COLOR]" version="2.4.3.503">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -40,10 +40,8 @@
             <icon>resources/media/addon_icons/icon.png</icon>
             <fanart>resources/media/fanart.jpg</fanart>
         </assets>
-        <news>2.4.3.501
-- Studio logos: the full Tenrai company list joins the anime logo row (Funimation, Crunchyroll and the rest), each by its MAL id. Companies with no logo file get no blank slot.
-- Titles: a release must start with the show title or an alias (after a [group] tag). "Fate Grand Order - First Order" no longer matches The First Order, in NZB, pack and episode matching.
-- Anime logo rows rebuild once (cache marker 4; calendar packets schema 12).
+        <news>2.4.3.503
+- Titles: the start-of-name rule now applies at the accept decisions too (NZB, native torrent pack and file matches), so "Fate Grand Order - First Order" releases are refused for The First Order.
 </news>
 
 
@@ -245,7 +243,7 @@
     <platform>all</platform>
   </extension>
 </addon>
-<addon id="service.nntp.stream" version="0.13.2" name="NNTP Stream" provider-name="nntp-project">
+<addon id="service.nntp.stream" version="0.13.6" name="NNTP Stream" provider-name="nntp-project">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -258,8 +256,9 @@
     <summary lang="en_GB">Play Usenet NZBs: availability check, native reader, local HTTPS fallback</summary>
     <description lang="en_GB">Shared Usenet streaming for Kodi add-ons. Other add-ons call nntpstream.check(nzb, servers) to find out whether a release is complete (STAT, no download) and nntpstream.play_url(nzb, servers) to get a playable URL. With vfs.nntp installed the film is read natively on all cores (nntpstream://); without it a plain-HTTP server on 127.0.0.1 is used (no certificate or key is shipped). Your own certificates: put .pem files in userdata/addon_data/service.nntp.stream/certs.</description>
     <license>GPL-3.0-or-later</license>
-    <news>0.13.2 :
-- After an update of the native add-on, the older library files are removed at startup: the native add-on's library is named for its version, so an update writes beside the library Kodi has loaded instead of over it.</news>
+    <news>0.13.6
+- Picks the reader by add-on id, never by version: vfs.nntp is used whenever it is enabled, even if vfs.native.bluray is enabled too. The startup check asks for vfs.native.bluray only when Kodi has it installed (no Unknown addon id).
+</news>
   </extension>
 </addon>
 <addon id="skin.nightshift" version="1.3.154" name="Nightshift" provider-name="Custom skin; based on Kodi Estuary">
