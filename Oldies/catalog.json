@@ -5,6 +5,14 @@
       "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
       "releases": [
         {
+          "archived_at": "2026-12-12T21:10:52Z",
+          "bytes": 23254676,
+          "filename": "20261212T211052Z_49026497877_plugin.video.nightshift-2.4.3.503.zip",
+          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
+          "sha256": "1a3eaa03dd035e0cc1832c51a0d8bc79e8a93d8fa537839433524d54fa6c92f0",
+          "version": "2.4.3.503"
+        },
+        {
           "archived_at": "2026-12-11T22:38:19Z",
           "bytes": 23254617,
           "filename": "20261211T223819Z_48890343775_plugin.video.nightshift-2.4.3.501.zip",
@@ -35,14 +43,6 @@
           "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
           "sha256": "27b7736f9ff4c2123ad15b248cc30c448497e3ae051c9897633b1bb580d691d1",
           "version": "2.4.3.479"
-        },
-        {
-          "archived_at": "2026-12-09T06:04:14Z",
-          "bytes": 23208867,
-          "filename": "20261209T060414Z_48240671845_plugin.video.nightshift-2.4.3.413.zip",
-          "name": "[COLOR FF4696FF]NIGHTSHIFT[/COLOR]",
-          "sha256": "64f19fdc5d87df6850144e7f845063a732b9ce07b93a49a57b56f3f651aa92a1",
-          "version": "2.4.3.413"
         }
       ]
     },
