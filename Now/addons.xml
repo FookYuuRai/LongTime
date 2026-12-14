@@ -243,7 +243,7 @@
     <platform>all</platform>
   </extension>
 </addon>
-<addon id="service.nntp.stream" version="0.13.6" name="NNTP Stream" provider-name="nntp-project">
+<addon id="service.nntp.stream" version="0.13.7" name="NNTP Stream" provider-name="nntp-project">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -256,8 +256,8 @@
     <summary lang="en_GB">Play Usenet NZBs: availability check, native reader, local HTTPS fallback</summary>
     <description lang="en_GB">Shared Usenet streaming for Kodi add-ons. Other add-ons call nntpstream.check(nzb, servers) to find out whether a release is complete (STAT, no download) and nntpstream.play_url(nzb, servers) to get a playable URL. With vfs.nntp installed the film is read natively on all cores (nntpstream://); without it a plain-HTTP server on 127.0.0.1 is used (no certificate or key is shipped). Your own certificates: put .pem files in userdata/addon_data/service.nntp.stream/certs.</description>
     <license>GPL-3.0-or-later</license>
-    <news>0.13.6
-- Picks the reader by add-on id, never by version: vfs.nntp is used whenever it is enabled, even if vfs.native.bluray is enabled too. The startup check asks for vfs.native.bluray only when Kodi has it installed (no Unknown addon id).
+    <news>0.13.7
+- The startup check asks for vfs.native.bluray only when it is enabled. Kodi refuses xbmcaddon for a disabled add-on and logs it as an exception even when caught, so an installed but disabled native add-on no longer logs "Unknown addon id".
 </news>
   </extension>
 </addon>

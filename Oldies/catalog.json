@@ -139,6 +139,14 @@
       "name": "NNTP Stream",
       "releases": [
         {
+          "archived_at": "2026-12-14T09:51:37Z",
+          "bytes": 97936,
+          "filename": "20261214T095137Z_49258286961_service.nntp.stream-0.13.6.zip",
+          "name": "NNTP Stream",
+          "sha256": "5447529abd4619a8f19a2620e817087047fa2ee6ac1777485de6c80670295c35",
+          "version": "0.13.6"
+        },
+        {
           "archived_at": "2026-12-11T22:38:19Z",
           "bytes": 96434,
           "filename": "20261211T223819Z_48890343775_service.nntp.stream-0.13.2.zip",
