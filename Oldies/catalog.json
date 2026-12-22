@@ -97,6 +97,14 @@
       "name": "Skin Shortcuts",
       "releases": [
         {
+          "archived_at": "2026-12-22T14:23:21Z",
+          "bytes": 665908,
+          "filename": "20261222T142321Z_51080736209_script.skinshortcuts-3.0.7_beta2.zip",
+          "name": "Skin Shortcuts",
+          "sha256": "b62fdbc19c3af363b8512df3f71b6021d5739e244ddf3961b9b50322a82ee49e",
+          "version": "3.0.7~beta2"
+        },
+        {
           "archived_at": "2026-12-09T18:38:34Z",
           "bytes": 660219,
           "filename": "20261209T183834Z_48375728808_script.skinshortcuts-3.0.4.zip",
