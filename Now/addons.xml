@@ -180,7 +180,7 @@
         <description lang="zh_TW">插件为皮肤提供了简单的管理和用户连接方式列表 (需要皮肤支持)</description>
     </extension>
 </addon>
-<addon id="service.languagepreferencemanagernext" name="Language Preference Manager NeXt" version="2.0.18" provider-name="ace20022/scott967/rockrider69/FookYuuRai">
+<addon id="service.languagepreferencemanagernext" name="Language Preference Manager NeXt" version="2.0.20" provider-name="ace20022/scott967/rockrider69/FookYuuRai">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 	</requires>
@@ -211,8 +211,8 @@
 		<disclaimer lang="de_DE">Bei Fehlern, Anfragen oder allgemeinen Fragen besuchen Sie den Thread „Language Preference Manager“ im Kodi-Forum.</disclaimer>
 		<disclaimer lang="fr_FR">Pour signaler des bugs, faire des demandes ou poser des questions générales, consultez le fil « Language Preference Manager » sur le forum Kodi.</disclaimer>
 		<platform>all</platform>
-		<news>2.0.18 :
-- Reads the subtitle files of a stream with no folder of its own (Re:ANIME, Gotaku) from the nightshift.subs_sidecar mapping Nightshift publishes, and matches them to the streams like the files of a local video.</news>
+		<news>2.0.20 :
+- Changelog wording polished; no change in behaviour.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

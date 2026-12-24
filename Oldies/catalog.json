@@ -119,6 +119,14 @@
       "name": "Language Preference Manager NeXt",
       "releases": [
         {
+          "archived_at": "2026-12-24T17:21:48Z",
+          "bytes": 520767,
+          "filename": "20261224T172148Z_51633156454_service.languagepreferencemanagernext-2.0.18.zip",
+          "name": "Language Preference Manager NeXt",
+          "sha256": "1b517939553c62ea054c1afff3d77b5e936a071649e90848fbf27be235db26e6",
+          "version": "2.0.18"
+        },
+        {
           "archived_at": "2026-12-01T04:57:50Z",
           "bytes": 526313,
           "filename": "20261201T045750Z_46579352492_service.languagepreferencemanagernext-2.0.13.zip",
