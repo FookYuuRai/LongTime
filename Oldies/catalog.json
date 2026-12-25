@@ -51,6 +51,14 @@
       "name": "WatchVault",
       "releases": [
         {
+          "archived_at": "2026-12-25T00:49:08Z",
+          "bytes": 132252,
+          "filename": "20261225T004908Z_51696525361_plugin.video.watchvault-1.5.74.zip",
+          "name": "WatchVault",
+          "sha256": "00f879a619a4895d0eeb7fe82a86a42727132fd396c621bf7fcf0d7fd6bcc9d3",
+          "version": "1.5.74"
+        },
+        {
           "archived_at": "2026-11-22T20:02:39Z",
           "bytes": 131667,
           "filename": "20261122T200239Z_45064042503_plugin.video.watchvault-1.5.73.zip",
@@ -81,14 +89,6 @@
           "name": "WatchVault",
           "sha256": "4a562cdf50f1e09a32c2543584192ab9f64ec28546eabe03a75303927520eef9",
           "version": "1.5.69"
-        },
-        {
-          "archived_at": "2026-11-22T04:04:29Z",
-          "bytes": 128963,
-          "filename": "20261122T040429Z_44983347766_plugin.video.watchvault-1.5.67.zip",
-          "name": "WatchVault",
-          "sha256": "2b261a7176af6718b1fb922c2aa77a766e76a37171e30479d9a33b943cf5c0cb",
-          "version": "1.5.67"
         }
       ]
     },
@@ -155,6 +155,14 @@
       "name": "NNTP Stream",
       "releases": [
         {
+          "archived_at": "2026-12-25T00:49:08Z",
+          "bytes": 98101,
+          "filename": "20261225T004908Z_51696525361_service.nntp.stream-0.13.7.zip",
+          "name": "NNTP Stream",
+          "sha256": "fe9bc52328ae2d80805c9c3f438c29f0f3758af91d2f189fe8bf99ab235c409e",
+          "version": "0.13.7"
+        },
+        {
           "archived_at": "2026-12-14T09:51:37Z",
           "bytes": 97936,
           "filename": "20261214T095137Z_49258286961_service.nntp.stream-0.13.6.zip",
@@ -185,14 +193,6 @@
           "name": "NNTP Stream",
           "sha256": "2e4bf729d57e41a877107d0575760786de1650590718d8ef5a053d7d37807c94",
           "version": "0.2.4"
-        },
-        {
-          "archived_at": "2026-11-10T04:25:40Z",
-          "bytes": 37827,
-          "filename": "20261110T042540Z_42755723555_service.nntp.stream-0.2.3.zip",
-          "name": "NNTP Stream",
-          "sha256": "c5126cd7e9f287cbdf8f51ee336919da4fd2581c876243778e6fed3569ae0c2b",
-          "version": "0.2.3"
         }
       ]
     },

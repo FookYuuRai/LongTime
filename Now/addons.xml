@@ -48,7 +48,7 @@
 
     </extension>
 </addon>
-<addon id="plugin.video.watchvault" name="WatchVault" version="1.5.74" provider-name="local">
+<addon id="plugin.video.watchvault" name="WatchVault" version="1.5.76" provider-name="local">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -66,10 +66,9 @@
     <assets>
       <icon>icon.png</icon>
     </assets>
-      <news>1.5.74
-- When Nightshift hosts WatchVault, a mark no longer runs the TVDB ID lookup, because Nightshift already holds the TVDB IDs for its lists. WatchVault run on its own keeps the lookup (Mark network fill).
-- Unwatching an episode clears every matching episode row in the unified media store, so duplicate rows from an import cannot leave the episode watched.
-- A failed unified-store mirror is written to the Kodi log instead of being ignored.</news>
+      <news>1.5.76
+- Dub lookup for the add-ons: a title can be found by MAL, AniList or TVDB id.
+</news>
   </extension>
 </addon>
 <addon id="resource.images.mal.companies" name="MAL Company Logos (White)" version="1.3.1" provider-name="Nightshift">
@@ -250,7 +249,7 @@
     <platform>all</platform>
   </extension>
 </addon>
-<addon id="service.nntp.stream" version="0.13.7" name="NNTP Stream" provider-name="nntp-project">
+<addon id="service.nntp.stream" version="0.13.8" name="NNTP Stream" provider-name="nntp-project">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -263,8 +262,8 @@
     <summary lang="en_GB">Play Usenet NZBs: availability check, native reader, local HTTPS fallback</summary>
     <description lang="en_GB">Shared Usenet streaming for Kodi add-ons. Other add-ons call nntpstream.check(nzb, servers) to find out whether a release is complete (STAT, no download) and nntpstream.play_url(nzb, servers) to get a playable URL. With vfs.nntp installed the film is read natively on all cores (nntpstream://); without it a plain-HTTP server on 127.0.0.1 is used (no certificate or key is shipped). Your own certificates: put .pem files in userdata/addon_data/service.nntp.stream/certs.</description>
     <license>GPL-3.0-or-later</license>
-    <news>0.13.7
-- The startup check asks for vfs.native.bluray only when it is enabled. Kodi refuses xbmcaddon for a disabled add-on and logs it as an exception even when caught, so an installed but disabled native add-on no longer logs "Unknown addon id".
+    <news>0.13.8
+- A name in brackets in an obfuscated subject is the file name (it was reported "not in this pack"). Empty quotes are not a name.
 </news>
   </extension>
 </addon>
