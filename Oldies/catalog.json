@@ -51,6 +51,14 @@
       "name": "WatchVault",
       "releases": [
         {
+          "archived_at": "2027-01-01T14:00:28Z",
+          "bytes": 134507,
+          "filename": "20270101T140028Z_53148397772_plugin.video.watchvault-1.5.76.zip",
+          "name": "WatchVault",
+          "sha256": "c8962127aef2903a3bd4c08cd289268c23960a27c77d5b4674753231f443d83d",
+          "version": "1.5.76"
+        },
+        {
           "archived_at": "2026-12-25T00:49:08Z",
           "bytes": 132252,
           "filename": "20261225T004908Z_51696525361_plugin.video.watchvault-1.5.74.zip",
@@ -118,6 +126,14 @@
       "id": "service.languagepreferencemanagernext",
       "name": "Language Preference Manager NeXt",
       "releases": [
+        {
+          "archived_at": "2027-01-01T14:00:28Z",
+          "bytes": 520713,
+          "filename": "20270101T140028Z_53148397772_service.languagepreferencemanagernext-2.0.20.zip",
+          "name": "Language Preference Manager NeXt",
+          "sha256": "baad8ee10aceedd2ffadec3dc100797f1cea49d5348356cab886c7fb6af7903d",
+          "version": "2.0.20"
+        },
         {
           "archived_at": "2026-12-24T17:21:48Z",
           "bytes": 520767,
